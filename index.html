@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Путь джигита</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #8B4513 0%, #D2691E 100%);
+            color: white;
+            min-height: 100vh;
+            padding: 20px;
+            text-align: center;
+        }
+        .container { max-width: 400px; margin: 0 auto; }
+        .card {
+            background: rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 20px 0;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        button {
+            width: 100%;
+            padding: 15px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 12px;
+            background: #8B4513;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        .icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <div class="icon">⚔️</div>
+            <h1>Путь джигита</h1>
+            <p>От горного аула до вершин власти</p>
+        </div>
+        
+        <button onclick="openBot()">💬 Начать игру в боте</button>
+        <button onclick="showFeatures()">🎯 Возможности игры</button>
+    </div>
+
+    <script>
+        let tg = window.Telegram.WebApp;
+        tg.expand();
+        tg.ready();
+        
+        function openBot() {
+            tg.openTelegramLink('https://t.me/KiberBattalionBot');
+        }
+        
+        function showFeatures() {
+            tg.showPopup({
+                title: '⚔️ Возможности',
+                message: '• 14 профессий\n• 4 города Дагестана\n• Машины и многоженство\n• Майнинг и горные поездки',
+                buttons: [{ type: 'ok' }]
+            });
+        }
+    </script>
+</body>
+</html> 
